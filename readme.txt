@@ -2,7 +2,7 @@
 Contributors: capuderg, cyman, proteusthemes
 Tags: custom sidebars, widgets, sidebars, custom, sidebar, widget, personalize
 Requires at least: 5.2
-Tested up to: 7.1.2
+Tested up to: 7.2
 Stable tag: 1.0.4
 License: GPLv3 or later
 
