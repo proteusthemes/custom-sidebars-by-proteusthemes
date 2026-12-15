@@ -15,6 +15,7 @@ npx bower install
 
 - `npx grunt build` writes `assets/js/main.min.js` from `assets/js/src/` and `assets/css/main.min.css` from `assets/css/src/`. Both files are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
 - `npx grunt readme` regenerates `readme.md` from `readme.txt`. Edit `readme.txt`, not the Markdown.
+- `npx grunt plugin_i18n` regenerates `languages/custom-sidebars-by-proteusthemes.pot` from the PHP files. Commit the POT together with any change to a translatable string. It needs `php` on the PATH: without it the task prints a `spawn php ENOENT` error but still exits 0 and leaves the POT as it was.
 - `npx grunt copy:build` copies the files that ship into `custom-sidebars-by-proteusthemes/`, the folder to install on a test site. From inside that folder, `../bin/test-critical-files.sh` checks that the required files are there.
 
 ## Release
