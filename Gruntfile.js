@@ -37,10 +37,6 @@ module.exports = function ( grunt ) {
 
 		// https://github.com/gruntjs/grunt-contrib-cssmin
 		cssmin: {
-			options: {
-				shorthandCompacting: false,
-				roundingPrecision: -1
-			},
 			target: {
 				files: {
 					'assets/css/main.min.css': ['assets/css/src/*.css']
