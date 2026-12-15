@@ -61,6 +61,7 @@ module.exports = function ( grunt ) {
 					'LICENSE',
 					'assets/js/main.min.js',
 					'assets/css/main.min.css',
+					'assets/css/img/**',
 					'bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js',
 					'inc/**',
 					'languages/**',

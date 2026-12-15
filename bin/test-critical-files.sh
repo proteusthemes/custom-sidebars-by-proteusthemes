@@ -11,6 +11,7 @@ function testRequiredFiles {
 		custom-sidebars-by-proteusthemes.php
 		readme.txt
 		assets/css/main.min.css
+		assets/css/img/spinner.gif
 		assets/js/main.min.js
 		bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js
 		inc/views/metabox.php
