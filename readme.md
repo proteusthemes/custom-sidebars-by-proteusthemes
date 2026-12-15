@@ -3,7 +3,7 @@
 **Tags:** custom sidebars, widgets, sidebars, custom, sidebar, widget, personalize  
 **Requires at least:** 5.2
 **Tested up to:** 7.2
-**Stable tag:** 1.0.4
+**Stable tag:** 1.0.5
 **License:** GPLv3 or later  
 
 Allows you to create custom sidebars. Replace sidebars for specific posts and pages.
@@ -51,6 +51,13 @@ The settings for custom sidebars are available in *Appearance -> Widgets*
 This section will be added when questions arise.
 
 ## Changelog ##
+
+### 1.0.5 ###
+
+* Fixed a JavaScript error in the Customizer when another plugin adds a multiple-select field there, such as SiteOrigin Widgets Bundle
+* Fixed the missing loading spinner on the Widgets screen
+* Prepared for jQuery 4
+* Tested with WP 7.2
 
 ### 1.0.4 ###
 
