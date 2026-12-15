@@ -10,8 +10,6 @@ Allows you to create custom sidebars. Replace sidebars for specific posts and pa
 
 == Description ==
 
-[ ![Codeship Status for proteusthemes/custom-sidebars-by-proteusthemes](https://codeship.com/projects/11a1d140-3216-0134-6546-4aa210a44804/status?branch=production)](https://codeship.com/projects/164619)
-
 Replace the theme default sidebars with your newly created sidebars.
 
 This plugin was forked from the [Custom Sidebars plugin](https://wordpress.org/plugins/custom-sidebars/), which we used for a few years, but their plugin development stalled, so we were forced to create this plugin. We really appreciate the work of developers of the original plugin!

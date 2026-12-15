@@ -13,7 +13,7 @@
   ],
   "devDependencies": {
     "requirejs": "~2.1.11",
-    "almond": "~0.3.0"
+    "almond": "0.3.2"
   },
   "dependencies": {
     "tinyscrollbar": "^2.5.0"

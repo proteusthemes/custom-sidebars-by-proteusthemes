@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      PLUGINSLUG: custom-sidebars-by-proteusthemes
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Install Subversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y subversion
+
+      - name: Install dependencies
+        run: ./bin/install-deps.sh
+
+      - name: Build the package
+        run: grunt copy:build
+
+      - name: Check the package
+        working-directory: ${{ env.PLUGINSLUG }}
+        run: ../bin/test-critical-files.sh
+
+      - name: Check that the tag matches the plugin version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(grep '^Version' "$PLUGINSLUG.php" | awk '{print $2}')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin version $version."
+            exit 1
+          fi
+
+      - name: Publish to wordpress.org
+        if: github.ref_type == 'tag'
+        env:
+          SVNUSERNAME: proteusthemes
+          SVNPASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: ./bin/deploy-plugin.sh
