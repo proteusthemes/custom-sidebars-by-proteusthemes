@@ -88,123 +88,6 @@
 	};
 
 	/**
-	 * Upgrades normal multiselect fields to chosen-input fields.
-	 *
-	 * This function is a bottle-neck in Firefox -> el.chosen() takes quite long
-	 *
-	 * @since  1.0.0
-	 * @param  jQuery|string base All children of this base element will be
-	 *                checked. If empty then the body element is used.
-	 */
-	wpmUi.upgrade_multiselect = function upgrade_multiselect( base ) {
-		_init();
-		base = jQuery( base || _body );
-
-		var items = base.find( 'select[multiple]' ),
-			ajax_items = base.find( 'input[data-select-ajax]' );
-
-		// When an DOM container is *cloned* it may contain markup for a select2
-		// listbox that is not attached to any event handler. Clean this up.
-		var clean_ghosts = function clean_ghosts( el ) {
-			var id = el.attr( 'id' ),
-				s2id = '#s2id_' + id,
-				ghosts = el.parent().find( s2id );
-
-			ghosts.remove();
-		};
-
-		// Initialize normal select or multiselect list.
-		var upgrade_item = function upgrade_item() {
-			var el = jQuery( this ),
-				options = {
-					'closeOnSelect': false,
-					'width': '100%'
-				};
-
-			if ( el.data( 'wpmui-select' ) === '1' ) { return; }
-			el.data( 'wpmui-select', '1' );
-			clean_ghosts( el );
-
-			// Prevent lags during page load by making this asynchronous.
-			window.setTimeout( function() {
-				el.select2(options);
-			}, 1);
-		};
-
-		// Initialize select list with ajax source.
-		var upgrade_ajax = function upgrade_ajax() {
-			var format_item = function format_item( item ) {
-				return item.val;
-			};
-
-			var get_id = function get_id( item ) {
-				return item.key;
-			};
-
-			var init_selection = function init_selection( me, callback ) {
-				var vals = me.val(),
-					data = [],
-					plain = [];
-
-				jQuery( vals.split(',') ).each(function () {
-					var item = this.split('::');
-					plain.push( item[0] );
-					data.push( { key: item[0], val: item[1] } );
-				});
-
-				me.val( plain.join(',') );
-				callback( data );
-			};
-
-			var el = jQuery( this ),
-				options = {
-					'closeOnSelect': false,
-					'width': '100%',
-					'multiple': true,
-					'minimumInputLength': 1,
-					'ajax': {
-						url: el.attr( 'data-select-ajax' ),
-						dataType: 'json',
-						quietMillis: 100,
-						cache: true,
-						data: function(term, page) {
-							return {
-								q: term,
-							};
-						},
-						results: function(data, page) {
-							return {
-								results: data.items
-							};
-						}
-					},
-					'id': get_id,
-					'formatResult': format_item,
-					'formatSelection': format_item,
-					'initSelection': init_selection
-				};
-
-			if ( el.data( 'wpmui-select' ) === '1' ) { return; }
-			el.data( 'wpmui-select', '1' );
-			clean_ghosts( el );
-
-			// Prevent lags during page load by making this asynchronous.
-			window.setTimeout( function() {
-				el.select2(options);
-			}, 1);
-		};
-
-		if ( 'function' === typeof jQuery.fn.each2 ) {
-			items.each2( upgrade_item );
-			ajax_items.each2( upgrade_ajax );
-		} else {
-			items.each( upgrade_item );
-			ajax_items.each( upgrade_ajax );
-		}
-
-	};
-
-	/**
 	 * Displays a WordPress-like message to the user.
 	 *
 	 * @since  1.0.0
@@ -605,7 +488,6 @@
 		_init_tabs();
 
 		if ( ! _body.hasClass( 'no-auto-init' ) ) {
-			wpmUi.upgrade_multiselect();
 			wpmUi.upgrade_tooltips();
 		}
 
