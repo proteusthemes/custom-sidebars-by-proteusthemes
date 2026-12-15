@@ -1,4 +1,4 @@
-#!/bin/bash -ex
+#!/bin/bash -e
 
 # Remote SVN repo on WordPress.org for this plugin
 SVNURL="https://plugins.svn.wordpress.org/$PLUGINSLUG"
@@ -43,4 +43,4 @@ cp -r trunk tags/$PLUGINVERSION
 
 # Add all new files to svn repo
 svn add --force * --auto-props --parents --depth infinity -q
-svn commit --no-auth-cache --username=$SVNUSERNAME --password=$SVNPASSWORD -m "Tagging version: $PLUGINVERSION"
+printf '%s' "$SVNPASSWORD" | svn commit --no-auth-cache --username="$SVNUSERNAME" --password-from-stdin --non-interactive -m "Tagging version: $PLUGINVERSION"
