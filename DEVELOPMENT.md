@@ -16,7 +16,6 @@ npx bower install
 - `npx grunt build` writes `assets/js/main.min.js` from `assets/js/src/` and `assets/css/main.min.css` from `assets/css/src/`. Both files are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
 - `npx grunt readme` regenerates `readme.md` from `readme.txt`. Edit `readme.txt`, not the Markdown.
 - `npx grunt copy:build` copies the files that ship into `custom-sidebars-by-proteusthemes/`, the folder to install on a test site. From inside that folder, `../bin/test-critical-files.sh` checks that the required files are there.
-- `npx grunt plugin_i18n` regenerates the translation files. It fails on PHP 8, because the installed grunt-wp-i18n calls `create_function()`.
 
 ## Release
 
