@@ -2,15 +2,8 @@
 
 # See https://raw.githubusercontent.com/wp-cli/scaffold-command/master/templates/install-wp-tests.sh
 
-# Set up colors for output
-RED="\033[0;31m"
-GREEN="\033[0;32m"
-YELLOW="\033[0;33m"
-CYAN="\033[0;36m"
-RESET="\033[0m"
-
 if [ $# -lt 3 ]; then
-	echo -e "${YELLOW}Usage:${RESET} $0 <db-name> <db-user> <db-pass> [db-host] [wp-version] [skip-database-creation]"
+	echo "Usage: $0 <db-name> <db-user> <db-pass> [db-host] [wp-version] [skip-database-creation]"
 	exit 1
 fi
 
@@ -36,51 +29,10 @@ download() {
         wget -nv -O "$2" "$1"
         return $?
     else
-        echo -e "${RED}Error: Neither curl nor wget is installed.${RESET}"
+        echo "Error: Neither curl nor wget is installed."
         exit 1
     fi
 }
-
-check_for_updates() {
-	local remote_url="https://raw.githubusercontent.com/wp-cli/scaffold-command/main/templates/install-wp-tests.sh"
-	local tmp_script="$TMPDIR/install-wp-tests.sh.latest"
-
-	if ! download "$remote_url" "$tmp_script"; then
-		echo -e "${YELLOW}Warning: Failed to download the latest version of the script for update check.${RESET}"
-		return
-	fi
-
-	if [ ! -f "$tmp_script" ] || [ ! -s "$tmp_script" ]; then
-		echo -e "${YELLOW}Warning: Downloaded script is missing or empty, cannot check for updates.${RESET}"
-		rm -f "$tmp_script"
-		return
-	fi
-
-	local local_hash=""
-	local remote_hash=""
-
-	if command -v shasum > /dev/null; then
-		local_hash=$(shasum -a 256 "$0" | awk '{print $1}')
-		remote_hash=$(shasum -a 256 "$tmp_script" | awk '{print $1}')
-	elif command -v sha256sum > /dev/null; then
-		local_hash=$(sha256sum "$0" | awk '{print $1}')
-		remote_hash=$(sha256sum "$tmp_script" | awk '{print $1}')
-	else
-		echo -e "${YELLOW}Warning: Could not find shasum or sha256sum to check for script updates.${RESET}"
-		rm "$tmp_script"
-		return
-	fi
-
-	rm "$tmp_script"
-
-	if [ "$local_hash" != "$remote_hash" ]; then
-		echo -e "${YELLOW}Warning: A newer version of this script is available at $remote_url${RESET}"
-	fi
-}
-# Allow disabling the update check by setting WP_INSTALL_TESTS_SKIP_UPDATE_CHECK=true in the environment.
-if [ "${WP_INSTALL_TESTS_SKIP_UPDATE_CHECK:-false}" != "true" ]; then
-	check_for_updates
-fi
 
 if [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+\-beta[0-9]+$ ]]; then
 	# The release branch (e.g. 7.1) is only created at RC1, so betas use the
@@ -106,7 +58,7 @@ else
 	download http://api.wordpress.org/core/version-check/1.7/ /tmp/wp-latest.json
 	LATEST_VERSION=$(grep -oE '"version":"[^"]*' /tmp/wp-latest.json | head -n 1 | sed 's/"version":"//')
 	if [[ -z "$LATEST_VERSION" ]]; then
-		echo -e "${RED}Error: Latest WordPress version could not be found.${RESET}"
+		echo "Error: Latest WordPress version could not be found."
 		exit 1
 	fi
 	# The version-check endpoint returns major.minor (e.g., 6.9), but GitHub tags include the patch version (e.g., 6.9.0)
@@ -121,11 +73,11 @@ set -ex
 install_wp() {
 
 	if [ -f "$WP_CORE_FILE" ]; then
-		echo -e "${CYAN}WordPress is already installed.${RESET}"
+		echo "WordPress is already installed."
 		return
 	fi
 
-	echo -e "${CYAN}Installing WordPress...${RESET}"
+	echo "Installing WordPress..."
 
 	rm -rf "$WP_CORE_DIR"
 	mkdir -p "$WP_CORE_DIR"
@@ -159,7 +111,7 @@ install_wp() {
 		download https://wordpress.org/"${ARCHIVE_NAME}".tar.gz  "$TMPDIR"/wordpress.tar.gz
 		tar --strip-components=1 -zxmf "$TMPDIR"/wordpress.tar.gz -C "$WP_CORE_DIR"
 	fi
-	echo -e "${GREEN}WordPress installed successfully.${RESET}"
+	echo "WordPress installed successfully."
 }
 
 install_test_suite() {
@@ -172,7 +124,7 @@ install_test_suite() {
 
 	# set up testing suite if it doesn't yet exist or only partially exists
 	if [ ! -f "$WP_TESTS_FILE" ]; then
-		echo -e "${CYAN}Installing test suite...${RESET}"
+		echo "Installing test suite..."
 		# set up testing suite
 		rm -rf "$WP_TESTS_DIR"
 		mkdir -p "$WP_TESTS_DIR"
@@ -189,7 +141,7 @@ install_test_suite() {
 		fi
 
 		if [ -z "$ref" ]; then
-			echo -e "${RED}Error:${RESET} Unable to determine git reference from WP_TESTS_TAG: $WP_TESTS_TAG"
+			echo "Error: Unable to determine git reference from WP_TESTS_TAG: $WP_TESTS_TAG"
 			exit 1
 		fi
 
@@ -197,12 +149,12 @@ install_test_suite() {
 
 		# Validate that the tarball was downloaded correctly before extracting
 		if [ ! -s "$TMPDIR/wordpress-develop.tar.gz" ]; then
-			echo -e "${RED}Error:${RESET} Downloaded test suite archive is missing or empty: $TMPDIR/wordpress-develop.tar.gz"
+			echo "Error: Downloaded test suite archive is missing or empty: $TMPDIR/wordpress-develop.tar.gz"
 			exit 1
 		fi
 
 		if ! tar -tzf "$TMPDIR/wordpress-develop.tar.gz" >/dev/null 2>&1; then
-			echo -e "${RED}Error:${RESET} Downloaded test suite archive is not a valid tar.gz file: $TMPDIR/wordpress-develop.tar.gz"
+			echo "Error: Downloaded test suite archive is not a valid tar.gz file: $TMPDIR/wordpress-develop.tar.gz"
 			exit 1
 		fi
 
@@ -211,13 +163,13 @@ install_test_suite() {
 		mv "$TMPDIR/wordpress-develop-${ref}/tests/phpunit/data" "$WP_TESTS_DIR"/
 		rm -rf "$TMPDIR/wordpress-develop-${ref}"
 		rm "$TMPDIR/wordpress-develop.tar.gz"
-		echo -e "${GREEN}Test suite installed.${RESET}"
+		echo "Test suite installed."
 	else
-		echo -e "${CYAN}Test suite is already installed.${RESET}"
+		echo "Test suite is already installed."
 	fi
 
 	if [ ! -f "$WP_TESTS_DIR"/wp-tests-config.php ]; then
-		echo -e "${CYAN}Configuring test suite...${RESET}"
+		echo "Configuring test suite..."
 		if [[ $WP_TESTS_TAG == 'trunk' ]]; then
 			ref=trunk
 		elif [[ $WP_TESTS_TAG == branches/* ]]; then
@@ -227,7 +179,7 @@ install_test_suite() {
 		fi
 
 		if [ -z "$ref" ]; then
-			echo -e "${RED}Error:${RESET} Unable to determine git reference from WP_TESTS_TAG: $WP_TESTS_TAG"
+			echo "Error: Unable to determine git reference from WP_TESTS_TAG: $WP_TESTS_TAG"
 			exit 1
 		fi
 
@@ -244,9 +196,9 @@ install_test_suite() {
 		sed "$ioption" "s/yourusernamehere/$DB_USER/" "$WP_TESTS_DIR"/wp-tests-config.php
 		sed "$ioption" "s/yourpasswordhere/$DB_PASS/" "$WP_TESTS_DIR"/wp-tests-config.php
 		sed "$ioption" "s|localhost|${DB_HOST}|" "$WP_TESTS_DIR"/wp-tests-config.php
-		echo -e "${GREEN}Test suite configured.${RESET}"
+		echo "Test suite configured."
 	else
-		echo -e "${CYAN}Test suite is already configured.${RESET}"
+		echo "Test suite is already configured."
 	fi
 
 }
@@ -255,16 +207,16 @@ recreate_db() {
 	shopt -s nocasematch
 	if [[ $1 =~ ^(y|yes)$ ]]
 	then
-		echo -e "${CYAN}Recreating the database ($DB_NAME)...${RESET}"
+		echo "Recreating the database ($DB_NAME)..."
 		if command -v mariadb-admin > /dev/null 2>&1; then
 			mariadb-admin drop "$DB_NAME" -f --user="$DB_USER" --password="$DB_PASS" "${EXTRA[@]}"
 		else
 			mysqladmin drop "$DB_NAME" -f --user="$DB_USER" --password="$DB_PASS" "${EXTRA[@]}"
 		fi
 		create_db
-		echo -e "${GREEN}Database ($DB_NAME) recreated.${RESET}"
+		echo "Database ($DB_NAME) recreated."
 	else
-		echo -e "${YELLOW}Leaving the existing database ($DB_NAME) in place.${RESET}"
+		echo "Leaving the existing database ($DB_NAME) in place."
 	fi
 	shopt -u nocasematch
 }
@@ -280,7 +232,7 @@ create_db() {
 install_db() {
 
 	if [ "${SKIP_DB_CREATE}" = "true" ]; then
-		echo -e "${YELLOW}Skipping database creation.${RESET}"
+		echo "Skipping database creation."
 		return 0
 	fi
 
@@ -309,17 +261,17 @@ install_db() {
 	fi
 	if $DB_CLIENT --user="$DB_USER" --password="$DB_PASS" "${EXTRA[@]}" --execute='show databases;' | grep -q "^$DB_NAME$";
 	then
-		echo -e "${YELLOW}Reinstalling will delete the existing test database ($DB_NAME)${RESET}"
+		echo "Reinstalling will delete the existing test database ($DB_NAME)"
 		read -r -p 'Are you sure you want to proceed? [y/N]: ' DELETE_EXISTING_DB
 		recreate_db "$DELETE_EXISTING_DB"
 	else
-		echo -e "${CYAN}Creating database ($DB_NAME)...${RESET}"
+		echo "Creating database ($DB_NAME)..."
 		create_db
-		echo -e "${GREEN}Database ($DB_NAME) created.${RESET}"
+		echo "Database ($DB_NAME) created."
 	fi
 }
 
 install_wp
 install_test_suite
 install_db
-echo -e "${GREEN}Done.${RESET}"
+echo "Done."
