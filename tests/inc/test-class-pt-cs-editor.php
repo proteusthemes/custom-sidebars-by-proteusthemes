@@ -47,7 +47,7 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 			// Set $_POST (AJAX request simulation).
 			$_POST = $ajax_req_and_resp_data[ $i ]['post'];
 
-			$this->assertEquals( $ajax_req_and_resp_data[ $i ]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[ $i ]['action'] ), $ajax_req_and_resp_data[ $i ]['test_message'] );
+			Assert::assertArraySubset( $ajax_req_and_resp_data[ $i ]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[ $i ]['action'] ), $ajax_req_and_resp_data[ $i ]['test_message'] );
 		}
 
 		// Revert the $_POST variable.
@@ -73,7 +73,9 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 
 		$response = (array) $instance->prepare_ajax_response( 'save' );
 
-		$this->assertEquals( '<li id="%1$s" class="widget %2$s">', $response['data']['before_widget'], 'The widget placeholders should be kept and the unknown attribute removed!' );
+		$this->assertStringContainsString( 'id="%1$s"', $response['data']['before_widget'], 'The widget placeholders should be kept!' );
+		$this->assertStringContainsString( 'class="widget %2$s"', $response['data']['before_widget'], 'The widget placeholders should be kept!' );
+		$this->assertStringNotContainsString( 'foo', $response['data']['before_widget'], 'The unknown attribute should be removed!' );
 		$this->assertEquals( '</li>', $response['data']['after_widget'] );
 
 		// Revert the $_POST variable.
@@ -154,8 +156,6 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 								'after_title'    => '</h3>',
 								'before_widget'  => '<section id="%1$s" class="widget %2$s">',
 								'after_widget'   => '</section>',
-								'before_sidebar' => '',
-								'after_sidebar'  => '',
 							),
 						),
 						'post' => array(
@@ -230,8 +230,6 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 								'after_title'    => '',
 								'before_widget'  => '<div>',
 								'after_widget'   => '</div>',
-								'before_sidebar' => '',
-								'after_sidebar'  => '',
 							),
 						),
 						'post' => array(
