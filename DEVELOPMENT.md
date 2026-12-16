@@ -20,7 +20,7 @@ npx bower install
 
 ## Tests
 
-The PHPUnit tests in `tests/` run against the WordPress test library. They need PHP, Composer, and a MySQL or MariaDB server. The `Tests` workflow (`.github/workflows/tests.yml`) runs them on every pull request and on every push to `master`, on the latest WordPress.
+The PHPUnit tests in `tests/` run against the WordPress test library. They need PHP 8.4 or later, Composer, and a MySQL or MariaDB server. The `Tests` workflow (`.github/workflows/tests.yml`) runs them on every pull request and on every push to `master`, on the latest WordPress.
 
 ```bash
 composer install
