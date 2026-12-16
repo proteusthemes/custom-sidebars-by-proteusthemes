@@ -18,6 +18,18 @@ npx bower install
 - `npx grunt plugin_i18n` regenerates `languages/custom-sidebars-by-proteusthemes.pot` from the PHP files. Commit the POT together with any change to a translatable string. It needs `php` on the PATH: without it the task prints a `spawn php ENOENT` error but still exits 0 and leaves the POT as it was.
 - `npx grunt copy:build` copies the files that ship into `custom-sidebars-by-proteusthemes/`, the folder to install on a test site. From inside that folder, `../bin/test-critical-files.sh` checks that the required files are there.
 
+## Tests
+
+The PHPUnit tests in `tests/` run against the WordPress test library. They need PHP, Composer, and a MySQL or MariaDB server. The `Tests` workflow (`.github/workflows/tests.yml`) runs them on every pull request and on every push to `master`, on the latest WordPress.
+
+```bash
+composer install
+bin/install-wp-tests.sh wordpress_test root '' localhost latest
+vendor/bin/phpunit
+```
+
+`bin/install-wp-tests.sh` takes a database name, user, password, host, and WordPress version. It downloads WordPress and its test library into the system's temporary directory and creates the database; run it once, then rerun only `vendor/bin/phpunit`. The tests erase that database on every run, so give it a name nothing else uses. The script is the one `wp scaffold plugin-tests` generates, unchanged.
+
 ## Release
 
 Pushing a `v` tag publishes the plugin to wordpress.org. The release workflow (`.github/workflows/release.yml`) packages the committed files, checks that the tag matches the plugin version, and runs `bin/deploy-plugin.sh`, which commits the package to the plugin's SVN repository as `trunk` and `tags/<version>`. It does not rebuild the minified assets.
