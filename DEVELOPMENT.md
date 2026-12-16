@@ -28,7 +28,7 @@ bin/install-wp-tests.sh wordpress_test root '' localhost latest
 vendor/bin/phpunit
 ```
 
-`bin/install-wp-tests.sh` takes a database name, user, password, host, and WordPress version. It downloads WordPress and its test library into the system's temporary directory and creates the database; run it once, then rerun only `vendor/bin/phpunit`. The tests erase that database on every run, so give it a name nothing else uses. The script is the one `wp scaffold plugin-tests` generates, without its colored output and self-update check.
+`bin/install-wp-tests.sh` takes a database name, user, password, host, and WordPress version. It downloads WordPress and its test library into the system's temporary directory and creates the database; run it once, then rerun only `vendor/bin/phpunit`. The tests erase that database on every run, so give it a name nothing else uses. The script is the one `wp scaffold plugin-tests` generates, unchanged.
 
 ## Release
 
