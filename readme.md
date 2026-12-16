@@ -3,7 +3,7 @@
 **Tags:** custom sidebars, sidebars, sidebar, widgets, widget  
 **Requires at least:** 5.2  
 **Tested up to:** 7.2  
-**Stable tag:** 1.0.5  
+**Stable tag:** 1.0.6  
 **License:** GPLv3 or later  
 
 Allows you to create custom sidebars. Replace sidebars for specific posts and pages.
@@ -49,6 +49,11 @@ The settings for custom sidebars are available in *Appearance -> Widgets*
 This section will be added when questions arise.
 
 ## Changelog ##
+
+### 1.0.6 ###
+
+* Security hardening
+* Translations are now loaded by WordPress itself. If you keep a custom translation file in the plugin's `languages` folder and use a WordPress version older than 6.8, move the file to `wp-content/languages/plugins/`
 
 ### 1.0.5 ###
 
