@@ -1,0 +1,7 @@
+{
+  "require-dev": {
+    "dms/phpunit-arraysubset-asserts": "^0.5.0",
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^4.0"
+  }
+}

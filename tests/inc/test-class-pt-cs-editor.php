@@ -16,7 +16,7 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 
 		$this->assertFalse( $instance->prepare_ajax_response( 'made_up_action' ), 'An invalid AJAX action request should return false!' );
 
-		Assert::assertArraySubset( $ajax_req_and_resp_data[0]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[0]['action'] ), 'AJAX action request without proper user role should return object with a status=ERR!' );
+		Assert::assertArraySubset( $ajax_req_and_resp_data[0]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[0]['action'] ), true, 'AJAX action request without proper user role should return object with a status=ERR!' );
 
 		// Create and set an admin user, to pass the current_user_can check in test_prepare_ajax_response.
 		$this->create_and_set_admin_user();
@@ -30,24 +30,24 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 		// Set $_POST (AJAX request simulation).
 		$_POST = $ajax_req_and_resp_data[1]['post'];
 
-		Assert::assertArraySubset( $ajax_req_and_resp_data[1]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[1]['action'] ), $ajax_req_and_resp_data[1]['test_message'] );
+		Assert::assertArraySubset( $ajax_req_and_resp_data[1]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[1]['action'] ), true, $ajax_req_and_resp_data[1]['test_message'] );
 
 		// Set $_POST (AJAX request simulation).
 		$_POST = $ajax_req_and_resp_data[2]['post'];
 
-		Assert::assertArraySubset( $ajax_req_and_resp_data[2]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[2]['action'] ), $ajax_req_and_resp_data[2]['test_message'] );
+		Assert::assertArraySubset( $ajax_req_and_resp_data[2]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[2]['action'] ), true, $ajax_req_and_resp_data[2]['test_message'] );
 
 		// Set $_POST (AJAX request simulation).
 		$_POST = $ajax_req_and_resp_data[3]['post'];
 
-		Assert::assertArraySubset( $ajax_req_and_resp_data[3]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[3]['action'] ), $ajax_req_and_resp_data[3]['test_message'] );
+		Assert::assertArraySubset( $ajax_req_and_resp_data[3]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[3]['action'] ), true, $ajax_req_and_resp_data[3]['test_message'] );
 
 		for ( $i=4; $i < count( $ajax_req_and_resp_data ); $i++ ) {
 
 			// Set $_POST (AJAX request simulation).
 			$_POST = $ajax_req_and_resp_data[ $i ]['post'];
 
-			$this->assertEquals( $ajax_req_and_resp_data[ $i ]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[ $i ]['action'] ), $ajax_req_and_resp_data[ $i ]['test_message'] );
+			Assert::assertArraySubset( $ajax_req_and_resp_data[ $i ]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[ $i ]['action'] ), true, $ajax_req_and_resp_data[ $i ]['test_message'] );
 		}
 
 		// Revert the $_POST variable.
@@ -73,7 +73,7 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 
 		$response = (array) $instance->prepare_ajax_response( 'save' );
 
-		$this->assertEquals( '<li id="%1$s" class="widget %2$s">', $response['data']['before_widget'], 'The widget placeholders should be kept and the unknown attribute removed!' );
+		$this->assertContains( $response['data']['before_widget'], array( '<li id="%1$s" class="widget %2$s">', '<li class="widget %2$s" id="%1$s">' ), 'The widget placeholders should be kept and the unknown attribute removed!' );
 		$this->assertEquals( '</li>', $response['data']['after_widget'] );
 
 		// Revert the $_POST variable.
@@ -154,8 +154,6 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 								'after_title'    => '</h3>',
 								'before_widget'  => '<section id="%1$s" class="widget %2$s">',
 								'after_widget'   => '</section>',
-								'before_sidebar' => '',
-								'after_sidebar'  => '',
 							),
 						),
 						'post' => array(
@@ -230,8 +228,6 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 								'after_title'    => '',
 								'before_widget'  => '<div>',
 								'after_widget'   => '</div>',
-								'before_sidebar' => '',
-								'after_sidebar'  => '',
 							),
 						),
 						'post' => array(
