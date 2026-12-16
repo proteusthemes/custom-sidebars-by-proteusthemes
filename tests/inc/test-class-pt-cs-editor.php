@@ -37,7 +37,12 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 
 		Assert::assertArraySubset( $ajax_req_and_resp_data[2]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[2]['action'] ), $ajax_req_and_resp_data[2]['test_message'] );
 
-		for ( $i=3; $i < count( $ajax_req_and_resp_data ); $i++ ) {
+		// Set $_POST (AJAX request simulation).
+		$_POST = $ajax_req_and_resp_data[3]['post'];
+
+		Assert::assertArraySubset( $ajax_req_and_resp_data[3]['expected'], (array) $instance->prepare_ajax_response( $ajax_req_and_resp_data[3]['action'] ), $ajax_req_and_resp_data[3]['test_message'] );
+
+		for ( $i=4; $i < count( $ajax_req_and_resp_data ); $i++ ) {
 
 			// Set $_POST (AJAX request simulation).
 			$_POST = $ajax_req_and_resp_data[ $i ]['post'];
@@ -119,6 +124,20 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 							'state' => 'true',
 						),
 						'test_message' => 'AJAX replaceable action request with state=true should return object with true status!',
+					),
+					array(
+						'action'   => 'replaceable',
+						'expected' => array(
+							'status' => true,
+							'action' => 'replaceable',
+							'id'     => '%e3%83%8b%e3%83%a5%e3%83%bc%e3%82%b9',
+							'state'  => 'true',
+						),
+						'post' => array(
+							'sb'    => '%e3%83%8b%e3%83%a5%e3%83%bc%e3%82%b9',
+							'state' => 'true',
+						),
+						'test_message' => 'AJAX replaceable action request should keep a percent-encoded sidebar id!',
 					),
 					array(
 						'action'   => 'get',

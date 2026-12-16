@@ -77,7 +77,7 @@ class PT_CS_Editor extends PT_CS_Main {
 		);
 		$handle_it = false;
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in PT_CS_Main::ajax_handler().
-		$sb_id     = isset( $_POST['sb'] ) ? sanitize_text_field( wp_unslash( $_POST['sb'] ) ) : null;
+		$sb_id     = isset( $_POST['sb'] ) ? wp_strip_all_tags( wp_unslash( $_POST['sb'] ) ) : null;
 
 		switch ( $action ) {
 			case 'get':
@@ -454,7 +454,7 @@ class PT_CS_Editor extends PT_CS_Main {
 				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verifies the update-post nonce before the editpost action saves.
 				if ( isset( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) ) {
 					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verifies the update-post nonce before the editpost action saves.
-					$replacement = sanitize_text_field( wp_unslash( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) );
+					$replacement = wp_strip_all_tags( wp_unslash( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) );
 					if ( ! empty( $replacement ) && '' != $replacement ) {
 						$data[ $sb_id ] = $replacement;
 					}
