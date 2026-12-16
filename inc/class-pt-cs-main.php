@@ -5,6 +5,8 @@
  * @package pt-cs
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 // Load additional files.
 require_once PT_CS_PATH . 'inc/class-pt-cs-widgets.php';
 require_once PT_CS_PATH . 'inc/class-pt-cs-editor.php';
@@ -74,7 +76,8 @@ class PT_CS_Main {
 	 * @return bool
 	 */
 	protected static function is_accessibility_mode() {
-		return is_admin() && 'on' === ( isset( $_GET['widgets-access'] ) ? $_GET['widgets-access'] : get_user_setting( 'widgets_access' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag that picks between the sidebar UI and a notice; core verifies the widgets-access nonce before saving the setting.
+		return is_admin() && 'on' === ( isset( $_GET['widgets-access'] ) ? sanitize_text_field( wp_unslash( $_GET['widgets-access'] ) ) : get_user_setting( 'widgets_access' ) );
 	}
 
 	/**
@@ -103,6 +106,7 @@ class PT_CS_Main {
 		<strong><?php esc_html_e( 'Accessibility mode is not supported in the Custom Sidebars by ProteusThemes plugin.' , 'custom-sidebars-by-proteusthemes' ); ?></strong>
 			<?php
 				printf(
+					/* translators: 1: Opening link tag, 2: Closing link tag. */
 					esc_html__( '%1$sClick here%2$s to disable accessibility mode and use the Custom Sidebars by ProteusThemes plugin!', 'custom-sidebars-by-proteusthemes' ),
 					'<a href="' . esc_url( wp_nonce_url( admin_url( 'widgets.php?widgets-access=off' ), 'widgets-access' ) ) . '">',
 					'</a>'
@@ -519,6 +523,7 @@ class PT_CS_Main {
 		}
 
 		header( 'Content-Type: text/plain' );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sent as text/plain, where HTML escaping would corrupt the text.
 		echo '' . $data;
 		die();
 	}
@@ -559,15 +564,10 @@ class PT_CS_Main {
 
 		check_ajax_referer( 'pt-cs-ajax' );
 
-		// Try to disable debug output for ajax handlers of this plugin.
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			defined( 'WP_DEBUG_DISPLAY' ) || define( 'WP_DEBUG_DISPLAY', false );
-			defined( 'WP_DEBUG_LOG' ) || define( 'WP_DEBUG_LOG', true );
-		}
 		// Catch any unexpected output via output buffering.
 		ob_start();
 
-		$action = isset( $_POST['do'] ) ? $_POST['do'] : '';
+		$action = isset( $_POST['do'] ) ? sanitize_text_field( wp_unslash( $_POST['do'] ) ) : '';
 
 		/**
 		 * Notify all extensions about the ajax call.

@@ -10,6 +10,8 @@
  * @package pt-cs
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 $available = $wp_registered_sidebars;
 $sidebars = PT_CS_Main::get_options( 'modifiable' );
 ?>
@@ -41,7 +43,10 @@ $sidebars = PT_CS_Main::get_options( 'modifiable' );
 else :
 ?>
 	<p id="message" class="updated">
-		<?php printf( esc_html__( 'All sidebars have been locked, you cannot replace them. Go to %1$sthe widgets page%2$s to unlock a sidebar.', 'custom-sidebars-by-proteusthemes' ), '<a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">', '</a>' ); ?>
+		<?php
+		/* translators: 1: Opening link tag, 2: Closing link tag. */
+		printf( esc_html__( 'All sidebars have been locked, you cannot replace them. Go to %1$sthe widgets page%2$s to unlock a sidebar.', 'custom-sidebars-by-proteusthemes' ), '<a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">', '</a>' );
+		?>
 	</p>
 	<?php
 endif;

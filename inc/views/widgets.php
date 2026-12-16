@@ -7,6 +7,8 @@
  * @package pt-cs
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 ?>
 
 <div id="cs-widgets-extra">
