@@ -5,6 +5,8 @@
  * @package pt-cs
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 // Initialize this class in the main plugin class.
 add_action( 'pt-cs/init', array( 'PT_CS_Editor', 'get_instance' ) );
 
@@ -74,7 +76,8 @@ class PT_CS_Editor extends PT_CS_Main {
 			'status' => 'ERR',
 		);
 		$handle_it = false;
-		$sb_id     = isset( $_POST['sb'] ) ? $_POST['sb'] : null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in PT_CS_Main::ajax_handler().
+		$sb_id     = isset( $_POST['sb'] ) ? wp_strip_all_tags( wp_unslash( $_POST['sb'] ) ) : null;
 
 		switch ( $action ) {
 			case 'get':
@@ -111,6 +114,7 @@ class PT_CS_Editor extends PT_CS_Main {
 
 				// Save or insert the specified sidebar.
 				case 'save':
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in PT_CS_Main::ajax_handler().
 					$response = $this->save_item( $response, $_POST );
 					break;
 
@@ -121,7 +125,8 @@ class PT_CS_Editor extends PT_CS_Main {
 
 				// Toggle theme sidebar replaceable-flag.
 				case 'replaceable':
-					$response->state = isset( $_POST['state'] ) ? $_POST['state'] : '';
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified in PT_CS_Main::ajax_handler().
+					$response->state = isset( $_POST['state'] ) ? sanitize_text_field( wp_unslash( $_POST['state'] ) ) : '';
 					$response = $this->set_replaceable( $response );
 					break;
 			}
@@ -212,6 +217,7 @@ class PT_CS_Editor extends PT_CS_Main {
 		if ( 'insert' === $action ) {
 			$sidebars[]   = $sidebar;
 			$req->message = sprintf(
+				/* translators: %1$s: Sidebar name. */
 				esc_html__( 'Created new sidebar %1$s', 'custom-sidebars-by-proteusthemes' ),
 				'<strong>' . esc_html( $sidebar['name'] ) . '</strong>'
 			);
@@ -221,6 +227,7 @@ class PT_CS_Editor extends PT_CS_Main {
 			foreach ( $sidebars as $ind => $item ) {
 				if ( $item['id'] === $sb_id ) {
 					$req->message = sprintf(
+						/* translators: %1$s: Sidebar name. */
 						esc_html__( 'Updated sidebar %1$s', 'custom-sidebars-by-proteusthemes' ),
 						'<strong>' . esc_html( $sidebar['name'] ) . '</strong>'
 					);
@@ -269,6 +276,7 @@ class PT_CS_Editor extends PT_CS_Main {
 			if ( $item['id'] == $req->id ) {
 				$found = true;
 				$req->message = sprintf(
+					/* translators: %1$s: Sidebar name. */
 					esc_html__( 'Deleted sidebar %1$s', 'custom-sidebars-by-proteusthemes' ),
 					'<strong>' . esc_html( $sidebar['name'] ) . '</strong>'
 				);
@@ -286,6 +294,7 @@ class PT_CS_Editor extends PT_CS_Main {
 
 		// Remove assignments only on explicit deletion, not when a sidebar is temporarily unregistered.
 		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WP_Query cannot search post meta across every post type and status, and this cleanup needs uncached data.
 		$post_ids = $wpdb->get_col( $wpdb->prepare(
 			"SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s",
 			'_pt_cs_replacements',
@@ -442,8 +451,10 @@ class PT_CS_Editor extends PT_CS_Main {
 		$data = array();
 		if ( ! empty( $sidebars ) ) {
 			foreach ( $sidebars as $sb_id ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verifies the update-post nonce before the editpost action saves.
 				if ( isset( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) ) {
-					$replacement = $_POST[ 'pt_cs_replacement_' . $sb_id ];
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verifies the update-post nonce before the editpost action saves.
+					$replacement = wp_strip_all_tags( wp_unslash( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) );
 					if ( ! empty( $replacement ) && '' != $replacement ) {
 						$data[ $sb_id ] = $replacement;
 					}

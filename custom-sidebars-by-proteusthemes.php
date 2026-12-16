@@ -62,17 +62,6 @@ class PT_Custom_Sidebars {
 
 		// Initialize the plugin.
 		PT_CS_Main::get_instance();
-
-		// Actions.
-		add_action( 'plugins_loaded', array( $this, 'load_plugin_textdomain' ) );
-	}
-
-
-	/**
-	 * Load the text domain for the plugin.
-	 */
-	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'custom-sidebars-by-proteusthemes', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' );
 	}
 
 
@@ -107,6 +96,7 @@ add_action( 'plugins_loaded', 'ptcs_plugin_loaded_hook' );
  * Hook it to the 'admin_notices' action.
  */
 function ptcs_old_original_cs_plugin_activated_notice() {
+	/* translators: 1: Opening strong tag, 2: Closing strong tag, 3: Line break tag. */
 	$message = sprintf( esc_html__( 'The %1$sCustom Sidebars by ProteusThemes%2$s plugin is not working, because the  %1$sCustom Sidebars%2$s plugin is active. These two plugins can not work together, because they have almost the same functionality.%3$sPlease deactivate the %1$sCustom Sidebars%2$s plugin in order to use the %1$sCustom Sidebars by ProteusThemes%2$s.', 'custom-sidebars-by-proteusthemes' ), '<strong>', '</strong>', '<br>' );
 
 	printf( '<div class="notice notice-error"><p>%1$s</p></div>', wp_kses_post( $message ) );

@@ -5,6 +5,8 @@
  * @package pt-cs
  */
 
+defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
+
 // Initialize this class in the main plugin class.
 add_action( 'pt-cs/init', array( 'PT_CS_Replacer', 'get_instance' ) );
 

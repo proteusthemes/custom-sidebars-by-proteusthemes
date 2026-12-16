@@ -1,9 +1,9 @@
 # Custom Sidebars by ProteusThemes #
 **Contributors:** capuderg, cyman, proteusthemes  
-**Tags:** custom sidebars, widgets, sidebars, custom, sidebar, widget, personalize  
-**Requires at least:** 5.2
-**Tested up to:** 7.2
-**Stable tag:** 1.0.5
+**Tags:** custom sidebars, sidebars, sidebar, widgets, widget  
+**Requires at least:** 5.2  
+**Tested up to:** 7.2  
+**Stable tag:** 1.0.5  
 **License:** GPLv3 or later  
 
 Allows you to create custom sidebars. Replace sidebars for specific posts and pages.
