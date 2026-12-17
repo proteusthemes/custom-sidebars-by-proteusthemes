@@ -1,13 +1,22 @@
 {
+  "name": "custom-sidebars-by-proteusthemes",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run css && npm run js && npm run i18n && npm run readme && npm run package && npm run test:package",
+    "css": "cleancss -o assets/css/main.min.css assets/css/src/*.css",
+    "js": "node bin/js.mjs",
+    "i18n": "node bin/i18n.mjs",
+    "readme": "node bin/readme.mjs",
+    "package": "node bin/package.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:package": "bash bin/test-critical-files.sh custom-sidebars-by-proteusthemes",
+    "lint": "node --check bin/i18n.mjs && node --check bin/js.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh && bash -n bin/test-critical-files.sh && bash -n bin/deploy-plugin.sh"
+  },
   "devDependencies": {
-    "grunt": "~1.5.3",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^5.0.0",
-    "grunt-contrib-requirejs": "^0.4.4",
-    "grunt-po2mo": "^0.1.2",
-    "grunt-wp-i18n": "^1.0.4",
-    "grunt-wp-readme-to-markdown": "^1.0.0",
-    "load-grunt-tasks": "^3.1.0"
+    "clean-css-cli": "^5.6.3",
+    "requirejs": "^2.3.8"
   }
 }

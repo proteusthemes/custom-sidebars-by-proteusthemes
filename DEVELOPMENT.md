@@ -2,21 +2,32 @@
 
 ## Setup
 
-Build tooling needs Node.js and npm. The build is checked on Node.js 20, 24, and 26.
+Build tooling requires Node.js 22 or newer, npm, Bower, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for the build commands.
 
 ```bash
-npm install --legacy-peer-deps
-npx bower install
+npm ci
+bower install
 ```
 
-`bin/install-deps.sh` does the same with Bower and grunt-cli installed globally, which is what the release workflow uses.
+`bin/install-deps.sh` checks WP-CLI, installs Bower globally, and runs `bower install` and `npm ci`, which is what the release workflow uses.
 
 ## Build
 
-- `npx grunt build` writes `assets/js/main.min.js` from `assets/js/src/` and `assets/css/main.min.css` from `assets/css/src/`. Both files are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
-- `npx grunt readme` regenerates `readme.md` from `readme.txt`. Edit `readme.txt`, not the Markdown.
-- `npx grunt plugin_i18n` regenerates `languages/custom-sidebars-by-proteusthemes.pot` from the PHP files. Commit the POT together with any change to a translatable string. It needs `php` on the PATH: without it the task prints a `spawn php ENOENT` error but still exits 0 and leaves the POT as it was.
-- `npx grunt copy:build` copies the files that ship into `custom-sidebars-by-proteusthemes/`, the folder to install on a test site. From inside that folder, `../bin/test-critical-files.sh` checks that the required files are there.
+Run `npm run build` to rebuild the minified assets, regenerate translations and `readme.md`, create the plugin directory, and check its required files. The output is `custom-sidebars-by-proteusthemes/`, the folder to install on a test site and the one `bin/deploy-plugin.sh` publishes. Building does not deploy or contact wordpress.org.
+
+Individual commands:
+
+- `npm run css`: minify `assets/css/src/` into `assets/css/main.min.css` with clean-css.
+- `npm run js`: bundle `assets/js/main.js` and `assets/js/src/` with the RequireJS optimizer and Almond into `assets/js/main.min.js`.
+- `npm run i18n`: extract PHP strings into the tracked POT, update existing PO translations, and compile MO files with WP-CLI. POT timestamps are blank to avoid changes from running the build again. Keep human-edited PO files tracked; compiled MO files are ignored and included in the package when present.
+- `npm run readme`: regenerate `readme.md` from `readme.txt`. Edit `readme.txt`, not the Markdown.
+- `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE`, the minified CSS and JavaScript, `assets/css/img/`, the minified Tinyscrollbar from `bower_components/`, `inc/`, and `languages/`. Hidden files and development tooling are excluded. Run the full build before preparing a release.
+- `npm run test:package`: check the packaged plugin's required files.
+- `npm run lint`: check build-script syntax.
+
+`assets/js/main.min.js` and `assets/css/main.min.css` are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
+
+The POT is tracked. The release workflow regenerates it during the build, and the package check requires it, so commit it together with any change to a translatable string. Translation extraction uses the explicit `custom-sidebars-by-proteusthemes` slug, so new PHP translation calls must include that text domain. Extraction is limited to root PHP files and `inc/`.
 
 ## Tests
 
@@ -30,12 +41,14 @@ vendor/bin/phpunit
 
 `bin/install-wp-tests.sh` takes a database name, user, password, host, and WordPress version. It downloads WordPress and its test library into the system's temporary directory and creates the database; run it once, then rerun only `vendor/bin/phpunit`. The tests erase that database on every run, so give it a name nothing else uses. The script is the one `wp scaffold plugin-tests` generates, unchanged.
 
+The build-tool tests in `test/` cover packaging, translation extraction, and the readme conversion. Run them with `npm test`; they need WP-CLI but no database. The release workflow runs them.
+
 ## Release
 
-Pushing a `v` tag publishes the plugin to wordpress.org. The release workflow (`.github/workflows/release.yml`) packages the committed files, checks that the tag matches the plugin version, and runs `bin/deploy-plugin.sh`, which commits the package to the plugin's SVN repository as `trunk` and `tags/<version>`. It does not rebuild the minified assets.
+Pushing a `v` tag publishes the plugin to wordpress.org. The release workflow (`.github/workflows/release.yml`) runs `npm run build`, `npm test`, and `npm run lint`, checks that the tag matches the plugin version, and runs `bin/deploy-plugin.sh`, which commits the package to the plugin's SVN repository as `trunk` and `tags/<version>`. Don't run the deployment script by hand.
 
-1. In a pull request, set the new version in the `Version` header and `PT_CS_VERSION` in `custom-sidebars-by-proteusthemes.php` and in `Stable tag` in `readme.txt`, add a changelog entry to `readme.txt`, and regenerate `readme.md`. The workflow runs on pull requests too, up to the package check.
-2. Test the package from `npx grunt copy:build` on a WordPress site.
+1. In a pull request, set the new version in the `Version` header and `PT_CS_VERSION` in `custom-sidebars-by-proteusthemes.php` and in `Stable tag` in `readme.txt`, add a changelog entry to `readme.txt`, and run `npm run build` to regenerate `readme.md`, the POT, and the minified assets. The workflow runs on pull requests too, up to the package check, tests, and lint.
+2. Test the package from `npm run build` on a WordPress site.
 3. After the merge, tag master and push the tag:
 
    ```bash

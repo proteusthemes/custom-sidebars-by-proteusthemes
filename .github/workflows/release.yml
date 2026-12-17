@@ -21,20 +21,28 @@ jobs:
         with:
           node-version: 26
 
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          # WP-CLI 3 rewrites PO-Revision-Date on every build, which fails the repeat-build test.
+          tools: wp-cli:2.12.0
+
       - name: Install Subversion
         run: |
           sudo apt-get update
           sudo apt-get install -y subversion
 
       - name: Install dependencies
-        run: ./bin/install-deps.sh
+        run: bash bin/install-deps.sh
 
-      - name: Build the package
-        run: grunt copy:build
+      - name: Build and check the package
+        run: npm run build
 
-      - name: Check the package
-        working-directory: ${{ env.PLUGINSLUG }}
-        run: ../bin/test-critical-files.sh
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
 
       - name: Check that the tag matches the plugin version
         if: github.ref_type == 'tag'
