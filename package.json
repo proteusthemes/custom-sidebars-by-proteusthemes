@@ -2,7 +2,7 @@
   "name": "custom-sidebars-by-proteusthemes",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "build": "npm run css && npm run js && npm run i18n && npm run readme && npm run package && npm run test:package",
