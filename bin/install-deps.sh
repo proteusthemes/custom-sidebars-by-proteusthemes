@@ -15,7 +15,4 @@ for command in make-pot update-po make-mo; do
 	fi
 done
 
-npm install -g bower
-bower install
-
 npm ci

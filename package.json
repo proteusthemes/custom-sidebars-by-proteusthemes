@@ -16,7 +16,9 @@
     "lint": "node --check bin/i18n.mjs && node --check bin/js.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh && bash -n bin/test-critical-files.sh && bash -n bin/deploy-plugin.sh"
   },
   "devDependencies": {
+    "almond": "0.3.2",
     "clean-css-cli": "^5.6.3",
-    "requirejs": "^2.3.8"
+    "requirejs": "^2.3.8",
+    "tinyscrollbar": "github:wieringen/tinyscrollbar#2.5.0"
   }
 }

@@ -13,7 +13,7 @@ function testRequiredFiles {
 		assets/css/main.min.css
 		assets/css/img/spinner.gif
 		assets/js/main.min.js
-		bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js
+		assets/js/jquery.tinyscrollbar.min.js
 		inc/views/metabox.php
 		inc/views/widgets-delete.php
 		inc/views/widgets-editor.php

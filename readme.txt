@@ -24,7 +24,7 @@ Here is the tl;dr list of the differences from original source:
 * Covered with PHP unit tests.
 * Fixed couple of JavaScript errors.
 * Removed WP admin pointer.
-* Modern workflow with npm and Bower.
+* Modern workflow with npm.
 * Removed heavy advertising.
 
 == Installation ==

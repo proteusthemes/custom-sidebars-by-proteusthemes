@@ -47,14 +47,14 @@ test('packaging includes release files, excludes development and hidden files, a
 	const included = [
 		`${slug}.php`, 'uninstall.php', 'readme.txt', 'LICENSE', 'assets/js/main.min.js',
 		'assets/css/main.min.css', 'assets/css/img/spinner.gif', 'assets/css/img/nested/icon.png',
-		'bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js', 'inc/views/widgets.php',
+		'assets/js/jquery.tinyscrollbar.min.js', 'inc/views/widgets.php',
 		`languages/${slug}.pot`, 'languages/fr_FR.po', 'languages/fr_FR.mo',
 	].sort();
 	for (const name of included) write(directory, name);
 	for (const name of [
 		'.private.php', 'assets/js/main.js', 'assets/js/src/wpmu-ui.js', 'assets/css/src/wpmu-ui.css',
-		'assets/css/img/.hidden', 'bower_components/almond/almond.js',
-		'bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.js', 'inc/.private/widget.php',
+		'assets/css/img/.hidden', 'node_modules/almond/almond.js',
+		'node_modules/tinyscrollbar/lib/jquery.tinyscrollbar.min.js', 'inc/.private/widget.php',
 		'languages/.hidden/catalog.po', 'package.json', 'readme.md', 'test/fixture.php',
 		'tests/bootstrap.php', `${slug}/stale.php`, `${slug}/assets/removed.css`,
 	]) write(directory, name);
@@ -75,7 +75,7 @@ test('packaging fails when a required source directory is missing', (t) => {
 	const directory = fixture(t, 'package.mjs');
 	for (const name of [
 		`${slug}.php`, 'readme.txt', 'LICENSE', 'assets/js/main.min.js', 'assets/css/main.min.css',
-		'assets/css/img/spinner.gif', 'bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js',
+		'assets/css/img/spinner.gif', 'assets/js/jquery.tinyscrollbar.min.js',
 		'inc/widget.php',
 	]) {
 		write(directory, name);
@@ -124,7 +124,7 @@ _n( 'One widget', 'Many widgets', 2, '${slug}' );
 	for (const [name, message] of [
 		['tests/sample.php', 'Ignored test'],
 		['assets/source.php', 'Ignored asset'],
-		['bower_components/library.php', 'Ignored dependency'],
+		['node_modules/library/library.php', 'Ignored dependency'],
 		[`${slug}/inc/widget.php`, 'Ignored package'],
 	]) write(directory, name, `<?php __( '${message}', '${slug}' );`);
 	write(directory, 'languages/fr_FR.po', `msgid ""

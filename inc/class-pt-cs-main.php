@@ -89,7 +89,7 @@ class PT_CS_Main {
 		if ( 'widgets.php' === $hook && ! self::is_accessibility_mode() ) {
 
 			// JS.
-			wp_enqueue_script( 'pt-cs-tiny-scrollbar-js', PT_CS_URL . 'bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js', array( 'jquery' ), PT_CS_VERSION, true );
+			wp_enqueue_script( 'pt-cs-tiny-scrollbar-js', PT_CS_URL . 'assets/js/jquery.tinyscrollbar.min.js', array( 'jquery' ), PT_CS_VERSION, true );
 			wp_enqueue_script( 'pt-cs-main-js', PT_CS_URL . 'assets/js/main.min.js', array( 'jquery' ), PT_CS_VERSION, true );
 
 			// CSS.

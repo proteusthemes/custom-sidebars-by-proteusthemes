@@ -2,14 +2,9 @@
 
 ## Setup
 
-Build tooling requires Node.js 26, npm, Bower, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for the build commands.
+Build tooling requires Node.js 26, npm, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for the build commands.
 
-```bash
-npm ci
-bower install
-```
-
-`bin/install-deps.sh` checks WP-CLI, installs Bower globally, and runs `bower install` and `npm ci`, which is what the release workflow uses.
+Run `bash bin/install-deps.sh` to check WP-CLI and run `npm ci`, which is what the release workflow does.
 
 ## Build
 
@@ -18,14 +13,14 @@ Run `npm run build` to rebuild the minified assets, regenerate translations and 
 Individual commands:
 
 - `npm run css`: minify `assets/css/src/` into `assets/css/main.min.css` with clean-css.
-- `npm run js`: bundle `assets/js/main.js` and `assets/js/src/` with the RequireJS optimizer and Almond into `assets/js/main.min.js`.
+- `npm run js`: bundle `assets/js/main.js` and `assets/js/src/` with the RequireJS optimizer and Almond into `assets/js/main.min.js`, and copy the minified Tinyscrollbar from `node_modules/` to `assets/js/jquery.tinyscrollbar.min.js`.
 - `npm run i18n`: extract PHP strings into the tracked POT, update existing PO translations, and compile MO files with WP-CLI. POT timestamps are blank to avoid changes from running the build again. Keep human-edited PO files tracked; compiled MO files are ignored and included in the package when present.
 - `npm run readme`: regenerate `readme.md` from `readme.txt`. Edit `readme.txt`, not the Markdown.
-- `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE`, the minified CSS and JavaScript, `assets/css/img/`, the minified Tinyscrollbar from `bower_components/`, `inc/`, and `languages/`. Hidden files and development tooling are excluded. Run the full build before preparing a release.
+- `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE`, the minified CSS and JavaScript, `assets/css/img/`, `inc/`, and `languages/`. Hidden files and development tooling are excluded. Run the full build before preparing a release.
 - `npm run test:package`: check the packaged plugin's required files.
 - `npm run lint`: check build-script syntax.
 
-`assets/js/main.min.js` and `assets/css/main.min.css` are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
+`assets/js/main.min.js`, `assets/js/jquery.tinyscrollbar.min.js`, and `assets/css/main.min.css` are committed, and the plugin loads only them. On a clean checkout the build leaves them unchanged, so commit the rebuilt files together with any source change.
 
 The POT is tracked. The release workflow regenerates it during the build, and the package check requires it, so commit it together with any change to a translatable string. Translation extraction uses the explicit `custom-sidebars-by-proteusthemes` slug, so new PHP translation calls must include that text domain. Extraction is limited to root PHP files and `inc/`.
 
