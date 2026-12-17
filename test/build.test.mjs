@@ -148,6 +148,7 @@ msgstr "Créer une barre latérale"
 	assert.match(pot, /msgid "Create a sidebar"/);
 	assert.match(pot, /msgid "Additional root string"/);
 	assert.match(pot, /"POT-Creation-Date: \\n"/);
+	assert.match(pot, /^# © \d{4}/);
 	assert.match(pot, /msgctxt "metabox label"\nmsgid "Sidebar"/);
 	assert.match(pot, /msgid "One widget"\nmsgid_plural "Many widgets"/);
 	assert.doesNotMatch(pot, /Ignored test|Ignored asset|Ignored dependency|Ignored package|Wrong domain/);
