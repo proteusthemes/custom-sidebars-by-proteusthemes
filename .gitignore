@@ -1,5 +1,6 @@
 node_modules/
-bower_components/
 vendor/
 .phpunit.result.cache
 /custom-sidebars-by-proteusthemes/
+/tmp/
+/languages/*.mo

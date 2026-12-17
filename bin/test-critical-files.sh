@@ -6,14 +6,14 @@
 # - 2: folder missing
 
 function testRequiredFiles {
-	parentFolder='./'
+	parentFolder="${1:-./}"
 	requiredFiles=(
 		custom-sidebars-by-proteusthemes.php
 		readme.txt
 		assets/css/main.min.css
 		assets/css/img/spinner.gif
 		assets/js/main.min.js
-		bower_components/tinyscrollbar/lib/jquery.tinyscrollbar.min.js
+		assets/js/jquery.tinyscrollbar.min.js
 		inc/views/metabox.php
 		inc/views/widgets-delete.php
 		inc/views/widgets-editor.php
@@ -22,6 +22,7 @@ function testRequiredFiles {
 		inc/class-pt-cs-main.php
 		inc/class-pt-cs-replacer.php
 		inc/class-pt-cs-widgets.php
+		languages/custom-sidebars-by-proteusthemes.pot
 	)
 	requiredFolders=(
 		assets/js
@@ -52,5 +53,5 @@ function testRequiredFiles {
 }
 
 # call and unset
-testRequiredFiles
+testRequiredFiles "$@"
 unset testRequiredFiles
