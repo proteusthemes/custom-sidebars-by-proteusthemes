@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -33,9 +33,5 @@ for (const args of commands) {
 	}
 	if (result.status !== 0) {
 		process.exit(result.status ?? 1);
-	}
-	if (args[0] === 'make-pot') {
-		const path = new URL(`../${pot}`, import.meta.url);
-		writeFileSync(path, readFileSync(path, 'utf8').replace('# Copyright (C)', '# ©'));
 	}
 }

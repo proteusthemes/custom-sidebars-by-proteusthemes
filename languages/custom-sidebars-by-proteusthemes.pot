@@ -1,4 +1,4 @@
-# © 2026 ProteusThemes
+# Copyright (C) 2026 ProteusThemes
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
