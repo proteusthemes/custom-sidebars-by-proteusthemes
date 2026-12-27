@@ -585,7 +585,21 @@ window.csSidebars = null;
 		updateSidebar: function( sb, data ) {
 			// Update the title.
 			sb.sb
-				.find( '.sidebar-name h3' )
+				.find( '.sidebar-name h2' )
+				.text( data.name + ' ' )
+				.append( '<span class="spinner"></span>' );
+			sb.sb
+				.find( '.sidebar-name' )
+				.data( 'add-to', data.name )
+				.find( '.screen-reader-text' )
+				.text( data.name );
+			sb.name = data.name;
+
+			// Update the name in the "Add Widget" area chooser.
+			jQuery( '.widgets-chooser-sidebars li' ).filter(function() {
+				return jQuery( this ).data( 'sidebarId' ) === data.id;
+			}).find( 'button' )
+				.removeAttr( 'aria-label' )
 				.text( data.name );
 
 			// Update description.
@@ -604,7 +618,7 @@ window.csSidebars = null;
 		insertSidebar: function( data ) {
 			var box = jQuery( '<div class="widgets-holder-wrap"></div>' ),
 				inner = jQuery( '<div class="widgets-sortables ui-sortable"></div>' ),
-				name = jQuery( '<div class="sidebar-name"><div class="sidebar-name-arrow"><br></div><h3></h3></div>' ),
+				name = jQuery( '<div class="sidebar-name"><div class="sidebar-name-arrow"><br></div><h2></h2></div>' ),
 				desc = jQuery( '<div class="sidebar-description"></div>' ),
 				col = csSidebars.right.find( '.sidebars-column-1 > .inner:first' );
 
@@ -612,7 +626,7 @@ window.csSidebars = null;
 			inner.attr( 'id', data.id );
 
 			name
-				.find( 'h3' )
+				.find( 'h2' )
 				.text( data.name );
 
 			desc
@@ -635,7 +649,7 @@ window.csSidebars = null;
 			jQuery('.widgets-chooser')
 				.off( 'click.widgets-chooser' )
 				.off( 'keyup.widgets-chooser' );
-			jQuery( '#available-widgets .widget .widget-title' ).off( 'click.widgets-chooser' );
+			jQuery( '#available-widgets .widget .widget-top' ).off( 'click.widgets-chooser' );
 			jQuery( '.widgets-chooser-sidebars' ).empty();
 
 			// Re-Init the page using wpWidgets.init()

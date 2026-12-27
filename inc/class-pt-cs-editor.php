@@ -448,7 +448,7 @@ class PT_CS_Editor extends PT_CS_Main {
 		}
 
 		$sidebars = self::get_options( 'modifiable' );
-		$data = array();
+		$data = self::get_post_meta( $post_id );
 		if ( ! empty( $sidebars ) ) {
 			foreach ( $sidebars as $sb_id ) {
 				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verifies the update-post nonce before the editpost action saves.
@@ -457,6 +457,8 @@ class PT_CS_Editor extends PT_CS_Main {
 					$replacement = wp_strip_all_tags( wp_unslash( $_POST[ 'pt_cs_replacement_' . $sb_id ] ) );
 					if ( ! empty( $replacement ) && '' != $replacement ) {
 						$data[ $sb_id ] = $replacement;
+					} else {
+						unset( $data[ $sb_id ] );
 					}
 				}
 			}
