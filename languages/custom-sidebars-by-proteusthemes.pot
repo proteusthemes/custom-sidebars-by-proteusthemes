@@ -2,7 +2,7 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom Sidebars by ProteusThemes 1.0.6\n"
+"Project-Id-Version: Custom Sidebars by ProteusThemes 1.0.7\n"
 "Report-Msgid-Bugs-To: http://support.proteusthemes.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

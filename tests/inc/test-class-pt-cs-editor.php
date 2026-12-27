@@ -80,6 +80,31 @@ class PT_CS_Editor_Test extends WP_UnitTestCase {
 		$_POST = null;
 	}
 
+	/**
+	 * Test that PT_CS_Editor::store_replacements only changes the submitted sidebars.
+	 */
+	function test_store_replacements_keeps_choices_that_were_not_submitted() {
+		global $action;
+
+		$this->create_and_set_admin_user();
+		$post_id = $this->factory->post->create( array( 'post_type' => 'page' ) );
+
+		register_sidebar( array( 'id' => 'sidebar-2', 'name' => 'Footer' ) );
+		PT_CS_Editor::set_options( array( 'modifiable' => array( 'sidebar-1', 'sidebar-2' ) ) );
+		PT_CS_Editor::set_post_meta( $post_id, array( 'sidebar-1' => 'pt-cs-1', 'sidebar-2' => 'pt-cs-1', 'locked-sidebar' => 'pt-cs-2' ) );
+
+		$action = 'editpost';
+		$_POST  = array( 'pt_cs_replacement_sidebar-1' => 'pt-cs-2', 'pt_cs_replacement_sidebar-2' => '' );
+		PT_CS_Editor::get_instance()->store_replacements( $post_id );
+
+		$this->assertSame( array( 'sidebar-1' => 'pt-cs-2', 'locked-sidebar' => 'pt-cs-2' ), PT_CS_Editor::get_post_meta( $post_id ) );
+
+		// Revert the global variables.
+		unregister_sidebar( 'sidebar-2' );
+		$action = null;
+		$_POST  = null;
+	}
+
 /************************************************************/
 /************* Helper functions and dataProviders ***********/
 /************************************************************/

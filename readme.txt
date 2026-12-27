@@ -3,7 +3,7 @@ Contributors: capuderg, cyman, proteusthemes
 Tags: custom sidebars, sidebars, sidebar, widgets, widget
 Requires at least: 5.2
 Tested up to: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv3 or later
 
 Allows you to create custom sidebars. Replace sidebars for specific posts and pages.
@@ -42,13 +42,19 @@ There are two ways of installing the plugin:
 2. Upload the `custom-sidebars-by-proteusthemes` folder to your `/wp-content/plugins/` directory,
 3. Active the plugin in the plugin menu panel in your administration area.
 
-The settings for custom sidebars are available in *Appearance -> Widgets*
+The settings for custom sidebars are available in *Appearance -> Widgets*. If you see the block-based Widgets screen, install and activate the free [Classic Widgets](https://wordpress.org/plugins/classic-widgets/) plugin to create and edit custom sidebars.
 
 == Frequently Asked Questions ==
 
 This section will be added when questions arise.
 
 == Changelog ==
+
+= 1.0.7 =
+
+* Fixed a page losing its choice for a sidebar when the page was saved while replacing that sidebar was switched off
+* Fixed new and renamed sidebars showing a blank or old name on the Widgets screen until a reload
+* Fixed the "Add Widget" chooser closing right away after creating a sidebar
 
 = 1.0.6 =
 
